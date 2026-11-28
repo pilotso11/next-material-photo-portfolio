@@ -8,7 +8,7 @@ import MainFrame from '@/components/MainFrame'
 import {Photo, PhotoAlbum} from 'react-photo-album'
 import {Typography, useMediaQuery} from '@mui/material'
 import Lightbox from 'yet-another-react-lightbox'
-import { useEffect, useState} from 'react'
+import {useEffect, useMemo, useState} from 'react'
 import Fullscreen from 'yet-another-react-lightbox/plugins/fullscreen'
 import Slideshow from 'yet-another-react-lightbox/plugins/slideshow'
 import Zoom from 'yet-another-react-lightbox/plugins/zoom'
@@ -78,6 +78,8 @@ export default function GalleryPage({slug, galleries, current, list}: galleryPag
 
     // Here's the effect for the calculation
     useEffect(() => {
+        // The server sees height 0 and the client the real height, so computing this during render breaks hydration
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setTargetHeight(height / 3)
     }, [height, setTargetHeight])
 
@@ -85,19 +87,16 @@ export default function GalleryPage({slug, galleries, current, list}: galleryPag
     // -1 means we're not in the lightbox and should show the album
     const [index, setIndex] = useState(-1)
 
-    // Our set of lightbox plugins, set in the useEffect below
-    const [lightboxPlugins, setLightboxPlugins] = useState([Fullscreen, Slideshow, Thumbnails, Zoom,])
-
     // Select lightbox options based on the showCaptions option above and larger screen size (show thumbnails)
-    useEffect( () => {
+    const lightboxPlugins = useMemo(() => {
         if (showCaptions && isMdOrMore) { // Captions and wide
-            setLightboxPlugins([Fullscreen, Slideshow, Thumbnails, Captions, Zoom,])
+            return [Fullscreen, Slideshow, Thumbnails, Captions, Zoom,]
         } else if (isMdOrMore) { // no captions and wide
-            setLightboxPlugins([Fullscreen, Slideshow, Thumbnails, Zoom,])
+            return [Fullscreen, Slideshow, Thumbnails, Zoom,]
         } else if (showCaptions) { // captions and small
-            setLightboxPlugins([Fullscreen, Slideshow, Captions, Zoom,])
+            return [Fullscreen, Slideshow, Captions, Zoom,]
         } else { // no captions and small
-            setLightboxPlugins([Fullscreen, Slideshow, Zoom,])
+            return [Fullscreen, Slideshow, Zoom,]
         }
     }, [isMdOrMore])
 

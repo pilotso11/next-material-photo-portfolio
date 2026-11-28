@@ -2,7 +2,7 @@
 // because we are running serverside or precompiled we can
 // inspect the image for its actual size.
 // We make up a title from the file name - minus the sequence
-import sizeOf from 'image-size'
+import {imageSizeFromFile} from 'image-size/fromFile'
 import {capitalizeEveryWord, capitalizeFirstLetter, textAfterDash} from './textUtils'
 import sharp from 'sharp'
 import fs from 'fs'
@@ -37,7 +37,7 @@ async function verifyOrCreateImage(sizedImage: string, srcPath: string, width: n
                 throw err
             })
     } else {
-        const dimensions = sizeOf(sizedImage)
+        const dimensions = await imageSizeFromFile(sizedImage)
         return {width: dimensions.width as number, height: dimensions.height as number}
     }
 
@@ -55,7 +55,7 @@ export async function getSinglePhoto(captionWordCaps: boolean, sizes: number[], 
 }> {
     const srcUrl = '/gallery/' + slug + '/' + src + ext
     const srcPath = 'public' + srcUrl
-    const dimensions = sizeOf(srcPath)
+    const dimensions = await imageSizeFromFile(srcPath)
 
     // Create our caption from the file name
     const title = captionWordCaps ? capitalizeEveryWord(textAfterDash(src)) : capitalizeFirstLetter(textAfterDash(src))

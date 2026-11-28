@@ -18,6 +18,11 @@ They key features of this portfolio template are:
 ![Sample Gallery](public/open-graph/sample.png)
 ![Sample Gallery](public/open-graph/sample2.png)
 ## Getting Started
+You need Node.js 20.9 or later (required by Next.js 16).
+
+The `dev` and `build` scripts use webpack (`--webpack`) and not Turbopack.
+With Turbopack, the client loses the custom Emotion cache that MUI styles use.
+
 To get started, clone this repository and install the dependencies 
 ```sh
 npm install
