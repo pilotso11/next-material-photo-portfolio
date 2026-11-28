@@ -1,4 +1,5 @@
 import * as React from 'react'
+import type {JSX} from 'react'
 import Document, {DocumentContext, DocumentProps, Head, Html, Main, NextScript,} from 'next/document'
 import createEmotionServer from '@emotion/server/create-instance'
 import {AppType} from 'next/app'
@@ -77,7 +78,6 @@ MyDocument.getInitialProps = async (ctx: DocumentContext) => {
         <style
             data-emotion={`${style.key} ${style.ids.join(' ')}`}
             key={style.key}
-            // eslint-disable-next-line react/no-danger
             dangerouslySetInnerHTML={{__html: style.css}}
         />
     ))

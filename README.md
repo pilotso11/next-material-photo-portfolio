@@ -18,14 +18,19 @@ They key features of this portfolio template are:
 ![Sample Gallery](public/open-graph/sample.png)
 ![Sample Gallery](public/open-graph/sample2.png)
 ## Getting Started
+You need Node.js 20.9 or later (required by Next.js 16).
+
+The `dev` and `build` scripts use webpack (`--webpack`) and not Turbopack.
+With Turbopack, the client loses the custom Emotion cache that MUI styles use.
+
 To get started, clone this repository and install the dependencies 
 ```sh
-npm install
+pnpm install
 ```
 
 To start the development server run
 ```sh
-npm run dev
+pnpm dev
 ```
 
 ## Image resizing
@@ -34,7 +39,7 @@ This can cause the first page load to appear slow, as it will wait until all the
 before returning the page to ensure you don't see missing images.   
 Subsequent visits will be faster as only missing resized images are generated
 
-If not already performed in dev mode, images will be generated during the `npm run build` step.  
+If not already performed in dev mode, images will be generated during the `pnpm build` step.  
 To avoid delays on first load in dev mode you can run the build first.  
 If you have a very large set of photos this may be worth it.
 
@@ -50,11 +55,11 @@ You need to make at the least the following changes:
 - In each gallery create an `_index.mdx` file to describe the gallery content.  If you don't create an _index.mdx file the site tries its best using the folder name.  For SEO a proper set of metadata is recommended. 
 
 ## Deploying the Site
-To deploy the site, run `npm run build` which will build and export the size including generating the resized images.
+To deploy the site, run `pnpm build` which will build and export the size including generating the resized images.
 You can then deploy the site using any static site hosting service. 
 For example, I use cloudflare pages to host my site.  
 
-If you want to preview the built site, run `npm run build && npm run serve` which will serve the exported site locally from `/out`.
+If you want to preview the built site, run `pnpm build && pnpm serve` which will serve the exported site locally from `/out`.
 
 ## Adding a New Gallery or New Images
 To add a new gallery, create a new folder in `public/images/gallery` and add your images to it.
