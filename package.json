@@ -2,6 +2,9 @@
   "name": "next-material-photo-portfolio",
   "version": "1.0.1",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "next dev --webpack",
     "build": "next build --webpack",
